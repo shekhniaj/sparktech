@@ -1,7 +1,6 @@
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 import { User } from "../models/user.model.js";
-import { uploadOnCloudinary } from "../utils/cloudinary.js";
 import { ApiResponse } from "../utils/apiResponse.js";
 import jwt from "jsonwebtoken";
 import { isEmptyValue } from "../utils/inputValidation.js";
@@ -74,7 +73,7 @@ const registerUser = asyncHandler(async (req, res) => {
 const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body || {};
 
-  isEmptyValue("email", email);
+  isEmptyValue("email", email.trim());
   isEmptyValue("password", password);
 
   // find user in db using email
@@ -137,7 +136,7 @@ const logoutUser = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .clearCookie("refreshToken", options)
-    .json(new ApiResponse(200, {}, "user logged out"));
+    .json(new ApiResponse(200, null, "user logged out"));
 });
 
 const refreshAllTokens = asyncHandler(async (req, res) => {

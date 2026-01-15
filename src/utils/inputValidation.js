@@ -4,4 +4,9 @@ const isEmptyValue = (name, val) => {
   if (!val) throw new ApiError(400, `${name} is required`);
 };
 
-export { isEmptyValue };
+const isValidObjectId = (name, val) => {
+  if (!mongoose.Types.ObjectId.isValid(val))
+    throw new ApiError(400, `invalid ${name}`);
+};
+
+export { isEmptyValue, isValidObjectId };

@@ -10,7 +10,7 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
   // send it on req.user and next()
   const accessToken = req.header("Authorization")?.replace("Bearer ", "");
 
-  if (!accessToken) throw new ApiError(401, "unauthorized request");
+  if (!accessToken) throw new ApiError(403, "unauthorized request");
 
   let decoded;
   try {

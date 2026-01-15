@@ -13,6 +13,7 @@ const noteSchema = new mongoose.Schema(
     details: {
       type: String,
       required: true,
+      trim: true
     },
     fileType: {
       type: String,
