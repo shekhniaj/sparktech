@@ -23,6 +23,9 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    secureFolderPin: {
+      type: String,
+    },
     refreshToken: {
       type: String,
     },
@@ -33,6 +36,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// hashing password
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
 
@@ -40,8 +44,23 @@ userSchema.pre("save", async function (next) {
   next();
 });
 
+// hashing secure folder pin
+userSchema.pre("save", async function (next) {
+  if (!this.secureFolderPin) return next();
+  if (!this.isModified("secureFolderPin")) return next();
+
+  this.secureFolderPin = await bcrypt.hash(this.secureFolderPin, 10);
+  next();
+});
+
+// checking password match
 userSchema.methods.isPasswordCorrect = async function (password) {
   return await bcrypt.compare(password, this.password);
+};
+
+// checking pin match
+userSchema.methods.isSecureFolderPinCorrect = async function (pin) {
+  return await bcrypt.compare(pin, this.secureFolderPin);
 };
 
 userSchema.methods.generateAccessToken = function () {
