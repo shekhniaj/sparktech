@@ -37,20 +37,17 @@ const userSchema = new mongoose.Schema(
 );
 
 // hashing password
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
 
   this.password = await bcrypt.hash(this.password, 10);
-  next();
 });
 
 // hashing secure folder pin
-userSchema.pre("save", async function (next) {
-  if (!this.secureFolderPin) return next();
-  if (!this.isModified("secureFolderPin")) return next();
+userSchema.pre("save", async function () {
+  if (!this.isModified("secureFolderPin")) return;
 
   this.secureFolderPin = await bcrypt.hash(this.secureFolderPin, 10);
-  next();
 });
 
 // checking password match

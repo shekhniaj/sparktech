@@ -26,6 +26,11 @@ const generateAccessAndRefreshTokens = async (user) => {
 const registerUser = asyncHandler(async (req, res) => {
   const { email, username, password } = req.body || {};
 
+  // I can use express validator to add input validation
+  isEmptyValue("email", email?.trim())
+  isEmptyValue("username", username?.trim())
+  isEmptyValue("password", password)
+
   // check if user already exists: username, email
   const existedUser = await User.findOne({
     $or: [{ username }, { email }],
@@ -73,7 +78,7 @@ const registerUser = asyncHandler(async (req, res) => {
 const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body || {};
 
-  isEmptyValue("email", email.trim());
+  isEmptyValue("email", email?.trim());
   isEmptyValue("password", password);
 
   // find user in db using email

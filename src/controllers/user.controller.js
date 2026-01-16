@@ -4,7 +4,7 @@ import { User } from "../models/user.model.js";
 import { ApiResponse } from "../utils/apiResponse.js";
 import { isEmptyValue } from "../utils/inputValidation.js";
 
-const addSecurityPin = asyncHandler(async (req, res) => {
+const setSecurityPin = asyncHandler(async (req, res) => {
   const { pin, prevPin } = req.body || {};
 
   isEmptyValue("pin", pin);
@@ -29,4 +29,4 @@ const addSecurityPin = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, null, message));
 });
 
-export { addSecurityPin };
+export { setSecurityPin };
